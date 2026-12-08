@@ -43,10 +43,10 @@ git push -u origin main
 
 ### 朋友圈（短）
 
-> 把二十年的精益诊断流程，压成了一个 6.5KB 的文本文件。
-> 测现场 → 识浪费 → 出提案 → 建跟进表，四步走完，文件夹就是报告。
+> 把二十年的精益诊断流程，压成了一个 8KB 的文本文件。
+> 进厂门先走四站：门卫、老板、两个仓库、不良品区——十分钟，红线先锁死。然后 测现场 → 识浪费 → 出提案 → 建跟进表，四步走完，文件夹就是报告。
 > 不写代码，扔进任何 AI 都能用。开源了，自取。
-> GitHub 搜：lean-manufacturing-diagnosis
+> https://github.com/cnherman88/lean-manufacturing-diagnosis
 
 ### 知乎 / 公众号（长）
 
