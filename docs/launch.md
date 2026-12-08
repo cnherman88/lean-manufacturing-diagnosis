@@ -1,10 +1,17 @@
 # 发布清单
 
-## 发布前必须替换
+## 当前状态（v0.1.0 已发布）
 
-- [ ] `README.md`：作者与联系方式（搜索 `## 作者` 或直接加一节）
-- [ ] `LICENSE`：版权人（现在写的是"Lean Diagnosis Skill contributors"）
-- [ ] `README.md` 里的仓库地址（如果有）
+- 仓库：https://github.com/cnherman88/lean-manufacturing-diagnosis （public，默认分支 `main`）
+- 作者 / 版权人：刘建华（深圳明烜咨询）· cnherman@hotmail.com
+- Description、11 个 topics、MIT 许可证识别均已就位
+- `examples/` 全部为示例数据，无真实客户名
+
+## 以后换作者或改仓库时要同步的地方
+
+- [ ] `README.md` 的 `## 作者` 一节
+- [ ] `LICENSE` 版权行
+- [ ] 本文件上面的仓库地址
 - [ ] 确认 `examples/` 里的数据是示例，不含真实客户名
 
 ## GitHub
@@ -24,7 +31,7 @@ git push -u origin main
 仓库设置：
 
 - Description（英文，搜索用）：`A lean manufacturing diagnosis agent skill: VSM mapping, seven wastes, A3 kaizen proposals, follow-up tracker. Plain markdown, no code.`
-- Topics：`lean` `lean-manufacturing` `kaizen` `vsm` `value-stream-mapping` `a3` `manufacturing` `agent-skills` `claude-skill` `coze` `精益` `制造业`
+- Topics（已设置 11 个）：`a3` `agent-skill` `continuous-improvement` `kaizen` `lean` `lean-manufacturing` `manufacturing` `manufacturing-consulting` `prompt-engineering` `seven-wastes` `value-stream-mapping`
 - 勾选 Issues（收案例、收行业包）
 - Release 打 `v0.1.0`，附上 `SKILL.md` 压缩包，方便不会 git 的人下载
 
