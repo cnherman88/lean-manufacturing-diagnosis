@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电子装配诊断 · 一页速查卡</title>
+<style>
+  :root{
+    --ink:#16232e; --ink2:#52646f; --ink3:#8496a1;
+    --line:#e2e8ec; --line2:#eef2f5;
+    --brand:#14495e; --brand-soft:#eaf1f4;
+    --accent:#b45309; --accent-soft:#fdf3e7;
+    --soft:#f8fafb; --white:#fff; --red:#a03a2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+    color:var(--ink); background:#eef1f3; line-height:1.6; font-size:13px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:210mm;margin:0 auto;background:var(--white);box-shadow:0 2px 24px rgba(20,40,55,.10);}
+  .hd{background:var(--brand);color:#fff;padding:20px 26px 17px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .hd h1{font-size:25px;line-height:1.2;letter-spacing:-.01em;}
+  .hd .sub{font-size:12px;color:rgba(255,255,255,.68);margin-top:5px;letter-spacing:.04em;}
+  .hd .tag{font-size:11px;letter-spacing:.12em;color:#f0b76a;border:1px solid rgba(240,183,106,.5);padding:5px 10px;}
+  .body{padding:18px 26px 20px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .col{display:flex;flex-direction:column;gap:20px;}
+  .blk h2{font-size:12px;letter-spacing:.1em;color:var(--brand);font-weight:700;padding-bottom:6px;border-bottom:2px solid var(--brand);margin-bottom:9px;}
+  .blk h2 .en{color:var(--ink3);font-weight:400;letter-spacing:.05em;font-size:10px;margin-left:5px;}
+  .door{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;}
+  .door .n{background:var(--brand-soft);color:var(--brand);padding:4px 9px;font-weight:600;}
+  .door .ar{color:var(--ink3);}
+  .redline{font-size:11.5px;color:var(--ink2);margin-top:8px;background:var(--soft);padding:7px 10px;border-left:3px solid var(--accent);}
+  .redline b{color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;}
+  th{background:var(--brand-soft);color:var(--brand);text-align:left;padding:6px 7px;font-weight:700;font-size:11px;}
+  td{padding:6px 7px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  td:first-child{font-weight:700;color:var(--brand);white-space:nowrap;}
+  .redtbl td:nth-child(2){color:var(--red);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .ask{font-size:11.5px;}
+  .ask .q{background:var(--soft);padding:7px 9px;margin-bottom:6px;border-left:3px solid var(--brand);}
+  .ask .q b{color:var(--ink);}
+  .ask .q span{color:var(--accent);font-weight:700;}
+  .rules{display:grid;grid-template-columns:1fr;gap:6px;}
+  .rule{font-size:11.5px;padding:6px 9px;background:var(--accent-soft);}
+  .rule b{color:var(--accent);}
+  .warn{margin-top:16px;background:var(--ink);color:rgba(255,255,255,.8);padding:10px 16px;font-size:11px;display:flex;gap:24px;flex-wrap:wrap;}
+  .warn b{color:#f0b76a;}
+  .foot{padding:8px 26px;font-size:10px;color:var(--ink3);display:flex;justify-content:space-between;border-top:1px solid var(--line);}
+
+  @page{size:A4;margin:8mm 0;}
+  @media print{
+    body{background:#fff;font-size:14px;}
+    .sheet{box-shadow:none;max-width:none;}
+    .hd{padding:26px 30px 22px;}
+    .hd h1{font-size:32px;}
+    .hd .sub{font-size:14px;margin-top:7px;}
+    .hd .tag{font-size:13px;padding:7px 12px;}
+    .body{padding:24px 30px 22px;}
+    .grid{gap:26px;}
+    .col{gap:24px;}
+    .blk h2{font-size:15px;padding-bottom:8px;margin-bottom:12px;}
+    .blk h2 .en{font-size:12px;}
+    .door{font-size:15px;gap:9px;}
+    .door .n{padding:6px 12px;}
+    .redline{font-size:13.5px;margin-top:11px;padding:10px 13px;}
+    table{font-size:13.5px;}
+    th{font-size:13px;padding:9px 10px;}
+    td{padding:10px 10px;}
+    .ask{font-size:13.5px;}
+    .ask .q{padding:10px 12px;margin-bottom:9px;}
+    .rule{font-size:13.5px;padding:9px 12px;}
+    .warn{padding:14px 20px;font-size:13px;margin-top:22px;}
+    .foot{padding:11px 30px;font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="hd">
+    <div>
+      <h1>电子装配 · 诊断速查卡</h1>
+      <div class="sub">进门四站 → 测 → 识 → 改 → 跟　｜　打印带进车间，边走边对</div>
+    </div>
+    <div class="tag">LEAN · 电子装配</div>
+  </div>
+
+  <div class="body">
+    <div class="grid">
+
+      <!-- 左列 -->
+      <div class="col">
+        <div class="blk">
+          <h2>进门四站<span class="en">10 MIN</span></h2>
+          <div class="door">
+            <span class="n">门卫</span><span class="ar">→</span>
+            <span class="n">决策人</span><span class="ar">→</span>
+            <span class="n">原料仓</span><span class="ar">→</span>
+            <span class="n">成品仓</span><span class="ar">→</span>
+            <span class="n">不良品区</span>
+          </div>
+          <div class="redline"><b>红线三问：</b>能不能裁人？能不能动布局？预算上限？—— 十分钟锁死，别等报告里才发现。</div>
+        </div>
+
+        <div class="blk">
+          <h2>电子装配五个红线<span class="en">进门先对</span></h2>
+          <table class="redtbl">
+            <tr><th>指标</th><th>红线</th><th>命中先做</th></tr>
+            <tr><td>换线时间</td><td>&gt; 30 min</td><td>换线专项（含首件）</td></tr>
+            <tr><td>线平衡率</td><td>&lt; 85%</td><td>瓶颈站排查</td></tr>
+            <tr><td>一次直通率 FPY</td><td>&lt; 95%</td><td>返修复测专项</td></tr>
+            <tr><td>成品仓齐套率</td><td>&lt; 90%</td><td>齐套专项（不是产能）</td></tr>
+            <tr><td>首件判读</td><td>&gt; 10 min</td><td>隐性等待专项</td></tr>
+          </table>
+          <div class="redline" style="border-left-color:var(--red)"><b>命中任意两条</b>，先做专项，别铺大而全的改善。</div>
+        </div>
+      </div>
+
+      <!-- 右列 -->
+      <div class="col">
+        <div class="blk">
+          <h2>四步流水线<span class="en">测·识·改·跟</span></h2>
+          <table>
+            <tr><th>阶段</th><th>出口检查</th></tr>
+            <tr><td>测</td><td>倒着走线填九框，加记 FPY/换线/首件/齐套/返修</td></tr>
+            <tr><td>识</td><td>八类浪费逐条筛，只留有证据的（位置+现象+量化+来源）</td></tr>
+            <tr><td>改</td><td>≤3 张 A3，至少一个两周内能做完</td></tr>
+            <tr><td>跟</td><td>跟进表 + 双口径收益，每个动作有名字和日期</td></tr>
+          </table>
+        </div>
+
+        <div class="blk">
+          <h2>三句追问<span class="en">黑话→浪费</span></h2>
+          <div class="ask">
+            <div class="q"><b>"换线 12 分钟？"</b> 含首件 AOI 判读吗？→ <span>隐性等待</span></div>
+            <div class="q"><b>"良率 99%？"</b> 是 FPY 还是最终良率？→ <span>返修隐藏产能</span></div>
+            <div class="q"><b>"有货发不出？"</b> 缺哪个料？→ <span>齐套，不是产能</span></div>
+          </div>
+          <h2 style="margin-top:12px">三条硬规矩</h2>
+          <div class="rules">
+            <div class="rule"><b>证据链</b>　每条浪费 = 位置+现象+量化+来源，缺一不进提案。</div>
+            <div class="rule"><b>一次三个</b>　最多 3 个提案，至少一个两周内能做完。</div>
+            <div class="rule"><b>双口径收益</b>　财务口径（能入账）与现场口径（能讲故事）分开写。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="warn">
+      <span><b>边界</b></span>
+      <span>不替代现场 · 不编数据 · 不给行业平均值 · 不碰安全法规环保</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>明烜咨询 · 精益诊断系统　｜　电子装配行业包配套</span>
+    <span>完整判据见 judgment.md · 三大专项见 deep-dives.md</span>
+  </div>
+
+</div>
+</body>
+</html>

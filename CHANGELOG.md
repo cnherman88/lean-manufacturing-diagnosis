@@ -1,5 +1,25 @@
 # 更新日志
 
+## v0.3.0 (2026-12-13) — 第一个完整行业包（电子装配）
+
+### 新增
+- `industry-packs/electronic-assembly/` 升级为 v1.0：
+  - `glossary.md`：术语对照 + 现场黑话 + 三句现场话术
+  - `judgment.md`：八大浪费判据增强（沿用三段式）+ 电子装配五大红线
+  - `data-frames.md`：必加六项数据框 + 场景化加记 + 口径统一 + 无 MES 小厂拿数法
+  - `deep-dives.md`：三大专项（SMT 换线 / 测试瓶颈 / 齐套）
+  - `quick-card.md` + `quick-card.html` + `quick-card.pdf`：一页 A4 打印速查卡
+  - `cases/README.md`：行业案例索引（3 个公开样本对照 + 模板 + 待补项）
+
+### 变更
+- `industry-packs/electronic-assembly/README.md`：从"预览版"升级为 v1.0 完整门面
+- `industry-packs/README.md`：电子装配状态改为"v1.0 已发布"
+- `README.md`：行业包状态标注电子装配已发布
+
+### 说明
+- 判据沿用核心 `references/wastes.md` 三段式，行业包是"加深层"不是另起炉灶
+- 标 `【待你补】` 的 4 处为作者现场经验位，交付客户前清除
+
 ## v0.2.3 (2026-12-13) — 第三个案例 + 一页摘要
 
 ### 新增
