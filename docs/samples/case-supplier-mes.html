@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例 ｜ 供应商智能制造 · 样板与复制</title>
+<style>
+  :root{
+    --ink:#16232e;
+    --ink2:#52646f;
+    --ink3:#8496a1;
+    --line:#e2e8ec;
+    --line2:#eef2f5;
+    --brand:#14495e;
+    --brand-soft:#eaf1f4;
+    --accent:#b45309;
+    --accent-soft:#fdf3e7;
+    --soft:#f8fafb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+    color:var(--ink);background:#eef1f3;
+    line-height:1.8;font-size:15px;-webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:860px;margin:0 auto;background:#fff;box-shadow:0 2px 24px rgba(20,40,55,.10);}
+  .inner{padding:0 62px;}
+
+  /* 封面：浅色 + 深色数字带 */
+  .hero{padding:44px 62px 32px;border-bottom:4px solid var(--accent);}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;color:var(--brand);font-weight:700;margin-bottom:20px;}
+  h1{font-size:32px;line-height:1.36;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;}
+  h1 span{color:var(--accent);}
+  .hero-lead{font-size:14.5px;color:var(--ink2);max-width:620px;line-height:1.85;}
+  .numbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--brand);color:#fff;}
+  .nb{padding:20px 26px 22px;border-right:1px solid rgba(255,255,255,.14);}
+  .nb:last-child{border-right:none;}
+  .nb .a{font-size:11.5px;color:rgba(255,255,255,.52);}
+  .nb .b{font-size:23px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;}
+  .nb .b em{font-style:normal;color:#f0b76a;}
+  .nb .b i{font-style:normal;color:rgba(255,255,255,.38);font-size:15px;font-weight:400;margin:0 4px;}
+  .nb .c{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:4px;}
+
+  section{padding:40px 0 0;}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:18px;padding-bottom:11px;border-bottom:2px solid var(--ink);}
+  .sec-num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.12em;}
+  h2{font-size:20px;font-weight:700;letter-spacing:-.01em;}
+  h2 .thin{font-weight:400;color:var(--ink2);font-size:14.5px;margin-left:8px;letter-spacing:0;}
+
+  p{margin:12px 0;}
+  .lead{color:var(--ink2);}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+  th{text-align:left;font-weight:600;font-size:12px;color:var(--ink2);letter-spacing:.04em;background:var(--soft);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  td:first-child{font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  .muted{color:var(--ink3);font-weight:400;}
+
+  .judge{background:var(--brand-soft);border-left:3px solid var(--brand);padding:15px 19px;margin:20px 0;font-size:14px;}
+  .judge .k{display:block;font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.1em;margin-bottom:6px;}
+  .judge strong{background:rgba(180,83,9,.14);padding:0 2px;}
+
+  .warn{background:var(--accent-soft);border-left:3px solid var(--accent);padding:15px 19px;margin:20px 0;font-size:13.5px;color:#7a3c06;}
+  .warn b{color:#5d2d04;}
+
+  /* 衰减对比条 */
+  .compare{margin:22px 0;padding:24px 24px 20px;background:var(--soft);border:1px solid var(--line);}
+  .compare .ct{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:20px;text-align:center;}
+  .crow{margin-bottom:18px;}
+  .crow:last-child{margin-bottom:0;}
+  .clab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px;}
+  .clab b{font-size:15px;font-variant-numeric:tabular-nums;}
+  .clab .who{font-size:12px;color:var(--ink3);}
+  .track{height:20px;background:#e8edf0;position:relative;}
+  .fill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;color:#fff;font-size:11.5px;font-weight:700;}
+  .fill.a{background:var(--brand);}
+  .fill.b{background:var(--accent);}
+  .compare .note{font-size:12px;color:var(--ink3);margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}
+
+  /* 坑位列表 */
+  .pit{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--line2);}
+  .pit:last-child{border-bottom:none;}
+  .pit .t{font-size:14px;font-weight:700;color:var(--accent);line-height:1.6;}
+  .pit .d{font-size:13.5px;}
+
+  .audience{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+  .aud{background:var(--soft);border-top:2px solid var(--brand);padding:13px 14px;font-size:13px;line-height:1.7;}
+
+  .endnote{margin-top:42px;background:var(--brand);color:#fff;padding:30px 62px;}
+  .endnote h2{color:#fff;font-size:17px;margin-bottom:10px;}
+  .endnote p{color:rgba(255,255,255,.78);font-size:13.5px;margin:8px 0;}
+  .endnote strong{color:#fff;}
+  .endnote .links{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.62);}
+  .endnote .contact{margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:38px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.58);}
+  .endnote .contact b{display:block;color:#fff;font-weight:600;font-size:13.5px;margin-top:3px;}
+
+  .foot{padding:18px 62px 26px;font-size:11.5px;color:var(--ink3);display:flex;justify-content:space-between;border-top:1px solid var(--line2);background:#fff;}
+
+  @page{size:A4;margin:14mm 0;}
+  @media print{
+    body{background:#fff;font-size:10.5pt;}
+    .sheet{box-shadow:none;max-width:none;}
+    .hero{padding:18mm 16mm 9mm;}
+    .numbar{grid-template-columns:repeat(3,1fr);}
+    .inner{padding:0 16mm;}
+    section{padding-top:7mm;}
+    h2,.sec-head,.judge,.warn,.compare,.pit,.audience{page-break-inside:avoid;}
+    .sec-head{page-break-after:avoid;}
+    table{page-break-inside:avoid;}
+    .endnote{padding:11mm 16mm;margin-top:7mm;page-break-inside:avoid;break-inside:avoid;}
+    .foot{padding:5mm 16mm;}
+  }
+  @media (max-width:720px){
+    .inner,.hero,.endnote,.foot{padding-left:24px;padding-right:24px;}
+    h1{font-size:25px;}
+    .numbar,.audience{grid-template-columns:1fr;}
+    .nb{border-right:none;border-bottom:1px solid rgba(255,255,255,.13);}
+    .pit{grid-template-columns:1fr;gap:3px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="hero">
+    <div class="eyebrow">供 应 商 智 能 制 造 · 案 例 样 本</div>
+    <h1>给 10 家供应商打完分之后，<br>我们只动了 <span>一家</span></h1>
+    <p class="hero-lead">某共享两轮出行平台，5 个月。先花 29 人天把 10 家供应商量了一遍，再集中打透一家样板厂。<br>这篇讲清一件事：样板厂的效果，复制过去能剩多少。</p>
+  </div>
+
+  <div class="numbar">
+    <div class="nb">
+      <div class="a">评估覆盖</div>
+      <div class="b"><em>10 家</em></div>
+      <div class="c">7 维度 · 170 指标 · 29 人天</div>
+    </div>
+    <div class="nb">
+      <div class="a">样板厂效率</div>
+      <div class="b"><em>+160%</em></div>
+      <div class="c">装配不良率 -76%</div>
+    </div>
+    <div class="nb">
+      <div class="a">复制 2 家后</div>
+      <div class="b"><em>+30%</em></div>
+      <div class="c">顾问撤离后的真实水平</div>
+    </div>
+  </div>
+
+  <div class="inner">
+
+    <section>
+      <div class="sec-head"><span class="sec-num">01</span><h2>平台型客户的问题，不在某一家厂</h2></div>
+
+      <p class="lead">这个项目来自一家一站式出行平台的两轮车业务。它的供应商不是一个厂，而是一批厂——水平参差，交期、质量、成本各说各话。</p>
+
+      <p>找我们的时候，需求不是"帮我把某家厂搞好"，而是"我怎么知道哪家厂好、差在哪、该先动谁"。</p>
+
+      <p><b>这是两种完全不同的活。</b></p>
+
+      <p>单厂改善，你面对的是一个老板、一条产线、一堆具体问题；平台项目，你面对的是一把尺子的问题——尺子不准，后面所有排序、淘汰、帮扶都是错的。</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">02</span><h2>先把 10 家扫一遍</h2></div>
+
+      <p>第一步是评估，不是改善。</p>
+
+      <p>10 个顾问，投入 29 人天，走完 10 家供应商现场。从七个维度、170 个指标逐项打分，最后画出雷达图，发现问题 260 多项。</p>
+
+      <p>数字看着吓人，但 260 项不是 260 个要改的事——那是问题清单，不是行动清单。</p>
+
+      <div class="judge">
+        <span class="k">这 个 阶 段 真 正 的 交 付 物</span>
+        平台型客户要的从来不是一份漂亮的评估报告。报告交完就归档，第二年还得重做。<strong>他们要的是一套自己人也能用的评价标准</strong>：新供应商进来先量一遍，老供应商复查还用这把尺子，哪家该扶持、哪家该淘汰，数字说了算。
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">03</span><h2>为什么不 10 家一起改</h2></div>
+
+      <p>评估完，我们只挑了一家做样板。不是其他九家不管了，是平台没有那个精力。10 个顾问、29 人天是评估的投入；真要同时辅导 10 家做改善，投入要翻好几倍，摊薄之后每家都做不透。</p>
+
+      <p>样板厂集中打透：</p>
+
+      <table>
+        <thead><tr><th>指标</th><th>改善前</th><th>改善后</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>UPPH</td><td>15%</td><td>39.1%</td><td><b>+160%</b></td></tr>
+          <tr><td>线平衡率</td><td>65.27%</td><td>89.22%</td><td>+36.7%</td></tr>
+          <tr><td>装配不良率</td><td>17.52%</td><td>4.2%</td><td><b>-76%</b></td></tr>
+        </tbody>
+      </table>
+
+      <p>同时输出 13 份标准化文件。</p>
+
+      <p>一个厂做到这个程度，平台内部就有了共识：这套东西是有效的，不是顾问画的饼。后面推给其他厂，阻力小得多。</p>
+
+      <p><b>样板不是终点，是说服工具。</b>这一步做给平台看的，不只是做给那家厂看的。</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">04</span><h2>复制的效果，比样板差很多<span class="thin">这是实话</span></h2></div>
+
+      <p>后面现场辅导了另外两家，效率提升 <b>30%</b>。</p>
+
+      <p>对比样板厂的 160%，这个数字不好看。很多案例写到这儿就不写了，或者含糊过去。我觉得必须说清楚，否则客户会带着错误的期待签单。</p>
+
+      <div class="compare">
+        <div class="ct">样 板 与 复 制 的 差 距</div>
+        <div class="crow">
+          <div class="clab"><b>样板厂 · +160%</b><span class="who">顾问天天在现场</span></div>
+          <div class="track"><div class="fill a" style="width:100%">问题当天发现、当天调整、当天验证</div></div>
+        </div>
+        <div class="crow">
+          <div class="clab"><b>复制 2 家 · +30%</b><span class="who">顾问撤离，留下标准文件</span></div>
+          <div class="track"><div class="fill b" style="width:30%;min-width:190px">短期辅导 + 13 份标准文件</div></div>
+        </div>
+        <div class="note">标准文件能保住下限，保不住上限。30% 是真实且有效的提升——它不高，但顾问走了还能守住。</div>
+      </div>
+
+      <div class="warn">
+        <b>我在项目开始时会把话讲在前面：</b>样板的数字是用来验证方法的，不是用来当复制目标的。谁承诺每家供应商都能做到 +160%，那不是专业，是骗单。
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">05</span><h2>人才这块，容易被当成配套</h2></div>
+
+      <p>项目结束时，初级精益师认证 20 人以上，参训人数从 50 人增加到 320 人。</p>
+
+      <p>平台项目里，这项常常被当成"顺手做的培训"，其实它是核心交付之一。</p>
+
+      <p>原因和那把尺子一样：<b>平台自己得有人会看、会判断、会推动。</b>顾问撤了之后，供应商复查谁去做？新厂导入谁去量？如果答案是"再请顾问"，那这个项目等于没做完。</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">06</span><h2>这类项目常见的坑</h2></div>
+
+      <div class="pit">
+        <div class="t">一套指标套所有供应商</div>
+        <div class="d">做电池的和做车架的，工艺完全不同，170 个指标不能原样搬。指标要分层：共性的放一层，品类专属的另放一层。否则评出来的分数没有可比性。</div>
+      </div>
+      <div class="pit">
+        <div class="t">评估完就交报告</div>
+        <div class="d">平台看完报告说"知道了"，然后没有然后。没有样板厂，评估报告就只是一份贵一点的 PPT。评估完必须马上做一家样板，趁热度在。</div>
+      </div>
+      <div class="pit">
+        <div class="t">以为复制能还原样板效果</div>
+        <div class="d">期待值管理要在项目启动时就做，不要等到复制阶段客户来质问。</div>
+      </div>
+      <div class="pit">
+        <div class="t">只辅导，不沉淀标准</div>
+        <div class="d">人走了，标准没留下，六个月后一切照旧。13 份标准化文件比 160% 那个数字更重要，只是没人爱看文件。</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">07</span><h2>谁适合看这个案例</h2></div>
+      <div class="audience">
+        <div>平台型企业的供应链、采购、质量部门，想给供应商体系建立统一评价标准的</div>
+        <div>集团型制造企业，下属工厂多、水平不齐，想先树立样板再复制的</div>
+        <div>已经在做供应商审核，但审核完落不了地的</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink3)">如果你手上是单厂、产线级别的问题，这份帮助不大——去看另外两份案例。</p>
+    </section>
+
+  </div>
+
+  <div class="endnote">
+    <h2>关于这份案例</h2>
+    <p>客户名与具体身份信息已隐去，项目过程与成果数字为真实数据。项目由 <strong>深圳明烜咨询 刘建华</strong> 主导，2020 年 6 月至 11 月。</p>
+    <p class="links">另两份案例：生物制药一次性耗材 · 5 期 ｜ 牙科医疗器械 · 27 人做 4 万</p>
+    <div class="contact">
+      <div>同类项目怎么做 / 周期 / 投入<b>cnherman@hotmail.com</b></div>
+      <div>案例来源<b>明烜咨询精益项目案例集</b></div>
+      <div>更多案例<b>12 家客户 / 16 个项目</b></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>精益诊断案例样本 · 供应商智能制造</span>
+    <span>© 明烜咨询 · 刘建华</span>
+  </div>
+
+</div>
+</body>
+</html>
