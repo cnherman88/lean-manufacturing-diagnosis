@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例 ｜ 牙科医疗器械 · 半年把人和产能的关系倒过来</title>
+<style>
+  :root{
+    --ink:#16232e;
+    --ink2:#52646f;
+    --ink3:#8496a1;
+    --line:#e2e8ec;
+    --line2:#eef2f5;
+    --brand:#14495e;
+    --brand-soft:#eaf1f4;
+    --accent:#b45309;
+    --accent-soft:#fdf3e7;
+    --soft:#f8fafb;
+    --white:#fff;
+    --red:#a03a2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+    color:var(--ink);
+    background:#eef1f3;
+    line-height:1.8;
+    font-size:15px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:860px;margin:0 auto;background:var(--white);box-shadow:0 2px 24px rgba(20,40,55,.10);}
+  .inner{padding:0 62px;}
+
+  /* ===== 封面：横向信息带，与另一份样本区分 ===== */
+  .hero{
+    background:var(--brand);
+    color:#fff;
+    padding:0;
+  }
+  .hero-top{padding:46px 62px 34px;}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.14em;color:rgba(255,255,255,.55);
+    margin-bottom:22px;
+  }
+  h1{
+    font-size:34px;line-height:1.36;font-weight:700;
+    letter-spacing:-.02em;margin-bottom:16px;
+  }
+  h1 span{color:#f0b76a;}
+  .hero-lead{
+    font-size:14.5px;color:rgba(255,255,255,.74);
+    max-width:600px;line-height:1.85;
+  }
+  .hero-nums{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid rgba(255,255,255,.16);
+  }
+  .hn{
+    padding:22px 26px 24px;
+    border-right:1px solid rgba(255,255,255,.13);
+  }
+  .hn:last-child{border-right:none;}
+  .hn .a{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.04em;}
+  .hn .b{font-size:23px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .hn .b i{font-style:normal;color:rgba(255,255,255,.38);font-size:15px;margin:0 5px;font-weight:400;}
+  .hn .b em{font-style:normal;color:#f0b76a;}
+  .hn .c{font-size:11.5px;color:rgba(255,255,255,.48);margin-top:4px;}
+
+  /* ===== 章节 ===== */
+  section{padding:42px 0 0;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:13px;
+    margin-bottom:20px;padding-bottom:11px;
+    border-bottom:2px solid var(--ink);
+  }
+  .sec-num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.12em;}
+  h2{font-size:20px;font-weight:700;letter-spacing:-.01em;}
+  h2 .thin{font-weight:400;color:var(--ink2);font-size:14.5px;margin-left:8px;letter-spacing:0;}
+
+  p{margin:12px 0;}
+  .lead{color:var(--ink2);}
+  p.note-inline{font-size:13.5px;color:var(--ink2);}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+  th{
+    text-align:left;font-weight:600;font-size:12px;color:var(--ink2);
+    letter-spacing:.04em;background:var(--soft);padding:9px 12px;
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  td:first-child{font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  .muted{color:var(--ink3);font-weight:400;}
+
+  /* 判断块 */
+  .judge{
+    background:var(--brand-soft);border-left:3px solid var(--brand);
+    padding:15px 19px;margin:20px 0;font-size:14px;
+  }
+  .judge .k{display:block;font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.1em;margin-bottom:6px;}
+  .judge strong{background:rgba(180,83,9,.14);padding:0 2px;}
+
+  .warn{
+    background:var(--accent-soft);border-left:3px solid var(--accent);
+    padding:14px 19px;margin:20px 0;font-size:13.5px;color:#7a3c06;
+  }
+  .warn b{color:#5d2d04;}
+
+  /* ===== 恶性循环图（SVG） ===== */
+  .loop-wrap{margin:24px 0 8px;padding:24px 22px 18px;background:var(--soft);border:1px solid var(--line);}
+  .loop-title{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:14px;text-align:center;}
+  .loop-svg{width:100%;height:auto;display:block;}
+
+  /* 三条拆解 */
+  .breakdown{border-top:1px solid var(--line);margin-top:6px;}
+  .bd{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line2);}
+  .bd .tag{
+    flex-shrink:0;width:88px;font-size:11.5px;font-weight:700;color:var(--brand);
+    letter-spacing:.06em;padding-top:2px;
+  }
+  .bd .txt{font-size:14px;}
+  .bd .txt b{font-weight:700;}
+
+  /* 误判 */
+  .mis{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0;}
+  .mi{
+    padding:15px 0 15px 0;border-bottom:1px solid var(--line2);
+    display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;
+  }
+  .mi:last-child{border-bottom:none;}
+  .mi .t{font-size:14px;font-weight:700;color:var(--red);line-height:1.6;}
+  .mi .d{font-size:13.5px;color:var(--ink);}
+
+  /* 结尾 */
+  .endnote{margin-top:42px;background:var(--brand);color:#fff;padding:32px 62px;}
+  .endnote h2{color:#fff;font-size:17px;margin-bottom:10px;}
+  .endnote p{color:rgba(255,255,255,.78);font-size:13.5px;margin:8px 0;}
+  .endnote strong{color:#fff;}
+  .endnote .contact{
+    margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.18);
+    display:flex;gap:38px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.58);
+  }
+  .endnote .contact b{display:block;color:#fff;font-weight:600;font-size:13.5px;margin-top:3px;}
+
+  .foot{
+    padding:18px 62px 26px;font-size:11.5px;color:var(--ink3);
+    display:flex;justify-content:space-between;border-top:1px solid var(--line2);background:#fff;
+  }
+
+  @page{size:A4;margin:14mm 0;}
+  @media print{
+    body{background:#fff;font-size:10.5pt;}
+    .sheet{box-shadow:none;max-width:none;}
+    .hero-top{padding:18mm 16mm 10mm;}
+    .hero-nums{grid-template-columns:repeat(3,1fr);}
+    .inner{padding:0 16mm;}
+    section{padding-top:7mm;}
+    h2,.sec-head,.judge,.warn,.loop-wrap,.breakdown,.mi{page-break-inside:avoid;}
+    .sec-head{page-break-after:avoid;}
+    table,.next-steps{page-break-inside:avoid;}
+    .endnote{padding:11mm 16mm;margin-top:7mm;page-break-inside:avoid;break-inside:avoid;}
+    .foot{padding:5mm 16mm;}
+  }
+  @media (max-width:720px){
+    .inner,.hero-top,.endnote,.foot{padding-left:24px;padding-right:24px;}
+    h1{font-size:25px;}
+    .hero-nums{grid-template-columns:1fr;}
+    .hn{border-right:none;border-bottom:1px solid rgba(255,255,255,.13);}
+    .loop{grid-template-columns:1fr;grid-template-rows:auto;gap:8px;}
+    .arrow{display:none;}
+    .bd{flex-direction:column;gap:4px;}
+    .bd .tag{width:auto;}
+    .mi{grid-template-columns:1fr;gap:4px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">精 益 管 理 · 案 例 样 本</div>
+      <h1>27 个人做 4 万，<br>13 个人做 <span>8 万</span></h1>
+      <p class="hero-lead">某牙科医疗器械企业，半年时间。人少了一半，产能翻了一倍。<br>这篇讲的是这个结果怎么来的——以及为什么我们没从效率下手。</p>
+    </div>
+    <div class="hero-nums">
+      <div class="hn">
+        <div class="a">车间人数</div>
+        <div class="b">27<i>→</i><em>13</em></div>
+        <div class="c">岗位随流程调整，非裁员</div>
+      </div>
+      <div class="hn">
+        <div class="a">周产能</div>
+        <div class="b">4 万<i>→</i><em>8 万</em></div>
+        <div class="c">同期未新增设备</div>
+      </div>
+      <div class="hn">
+        <div class="a">效率提升（期末周）</div>
+        <div class="b"><em>+117.9%</em></div>
+        <div class="c">对比启动基线，非全年均值</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner">
+
+    <section>
+      <div class="sec-head"><span class="sec-num">01</span><h2>这家厂当时什么样</h2></div>
+
+      <p class="lead">2012 年成立，做牙科耗材，产品线铺得很开：隐形正畸、正畸全套（牙丝、带环、颊面管、托槽）、根管全套（机用锉、手用锉、根管马达）。国内同行业里销量排在前列，出口到欧美、中东、东南亚十几个国家。</p>
+
+      <p class="lead">车间 27 个人，一周出 4 万件。</p>
+
+      <p>从外面看，这是个挺健康的厂：订单不缺，产品有竞争力，还在扩出口。老板找我谈的时候，说的是"产能跟不上，要不要添设备、要不要加人"。</p>
+
+      <p><b>真正进车间看了两天，问题不在产能。</b></p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">02</span><h2>为什么没从效率下手</h2></div>
+
+      <p>这是整个项目里最需要解释的一个决定。</p>
+
+      <p>27 个人的厂要提产能，最直觉的做法是催线、加人、上设备。但我在仓库待了半天之后，把顺序改了——<b>先做仓储和计划，效率放到第三步。</b></p>
+
+      <p>原因很简单：他们的排产，建立在假账上。</p>
+
+      <div class="loop-wrap">
+        <div class="loop-title">当 时 的 循 环 &nbsp;·&nbsp; 越 转 越 紧</div>
+        <svg class="loop-svg" viewBox="0 0 600 264" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#8496a1"/>
+            </marker>
+          </defs>
+
+          <!-- 左上 -->
+          <rect x="14" y="18" width="248" height="70" fill="#fff" stroke="#e2e8ec"/>
+          <rect x="14" y="18" width="4" height="70" fill="#a03a2c"/>
+          <text x="34" y="47" font-size="15.5" font-weight="700" fill="#16232e">账物不符</text>
+          <text x="34" y="69" font-size="11.5" fill="#8496a1">仓库账面数与实物对不上</text>
+
+          <!-- 右上 -->
+          <rect x="338" y="18" width="248" height="70" fill="#fff" stroke="#e2e8ec"/>
+          <rect x="338" y="18" width="4" height="70" fill="#14495e"/>
+          <text x="358" y="47" font-size="15.5" font-weight="700" fill="#16232e">排产靠猜</text>
+          <text x="358" y="69" font-size="11.5" fill="#8496a1">采购按账买，计划按账排</text>
+
+          <!-- 左下 -->
+          <rect x="14" y="176" width="248" height="70" fill="#fff" stroke="#e2e8ec"/>
+          <rect x="14" y="176" width="4" height="70" fill="#14495e"/>
+          <text x="34" y="205" font-size="15.5" font-weight="700" fill="#16232e">仓库更堵</text>
+          <text x="34" y="227" font-size="11.5" fill="#8496a1">车间为不被骂，开始提前多备</text>
+
+          <!-- 右下 -->
+          <rect x="338" y="176" width="248" height="70" fill="#fff" stroke="#e2e8ec"/>
+          <rect x="338" y="176" width="4" height="70" fill="#14495e"/>
+          <text x="358" y="205" font-size="15.5" font-weight="700" fill="#16232e">缺料、插单</text>
+          <text x="358" y="227" font-size="11.5" fill="#8496a1">排下去才发现没料，交不出就插单</text>
+
+          <!-- 箭头 -->
+          <line x1="270" y1="53" x2="328" y2="53" stroke="#8496a1" stroke-width="1.4" marker-end="url(#arw)"/>
+          <line x1="462" y1="96" x2="462" y2="166" stroke="#8496a1" stroke-width="1.4" marker-end="url(#arw)"/>
+          <line x1="330" y1="211" x2="272" y2="211" stroke="#8496a1" stroke-width="1.4" marker-end="url(#arw)"/>
+          <line x1="138" y1="168" x2="138" y2="98" stroke="#8496a1" stroke-width="1.4" marker-end="url(#arw)"/>
+        </svg>
+      </div>
+
+      <p>这个环没解开之前，去谈线平衡、谈 UPPH 是空谈。你把线平衡做到 95%，料没到，一样停着。</p>
+
+      <p>所以顺序改成：先把账做实，把齐套卡住，把安全库存设出来。计划能落地了，再动产线和质量。</p>
+
+      <div class="judge">
+        <span class="k">这 个 顺 序 不 是 通 用 的</span>
+        如果一家厂账物相符率已经在 98% 以上、齐套率稳定，那它的瓶颈确实可能在产线，可以直接上效率工具。<strong>判断依据是仓库，不是老板的感觉。</strong>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">03</span><h2>27 到 13，中间发生了什么<span class="thin">这组数字容易被误读，得拆开看</span></h2></div>
+
+      <div class="breakdown">
+        <div class="bd">
+          <div class="tag">人少了 14 个</div>
+          <div class="txt">
+            <b>不是因为裁员。</b>这条线上原本有多少人在做不增值的活：搬料、找料、等检验、返工挑不良、把半成品从这头挪到那头。这些岗位是流程设计出来的，不是人多余。流程理顺之后，这些活消失了，人自然就空出来——空出来的人转岗，或者随自然流失不补。
+          </div>
+        </div>
+        <div class="bd">
+          <div class="tag">产能翻倍</div>
+          <div class="txt">
+            <b>也不全是靠人。</b>一周 4 万到 8 万，拆下来大致三块：一是人效，同样的人做更多的活；二是返工减少，原来不良返修占掉的机时和工时回到了正常产能；三是等待消失，等料、等检验、等首件的时间回到了加工时间。<span class="muted">具体各占多少，项目记录没拆到那么细，我不硬给比例。</span>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="tag">117.9%</div>
+          <div class="txt">
+            <b>这个数要看清楚。</b>是 2020 年最后一周对比项目启动基线的效率提升，<b>峰值周的数据，不是全年平均</b>。全年拉平会低一些。很多同行写案例只报峰值，我觉得不老实——客户自己会算，发现对不上反而失分。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">04</span><h2>这类厂容易判错的地方</h2></div>
+
+      <p class="lead">牙科、齿科、医疗器械这一类小批量多品种的厂，误判集中在这三条。</p>
+
+      <div class="mis">
+        <div class="mi">
+          <div class="t">把缺料当采购问题</div>
+          <div class="d">采购被骂得最多，但多数时候不是采购不力，是账不准、没设安全库存、齐套没人管。换掉采购经理，问题照旧。</div>
+        </div>
+        <div class="mi">
+          <div class="t">把产能不足当设备问题</div>
+          <div class="d">买设备之前，先算一下返工占了多少机时。这类厂的不良返修往往是隐性的产能黑洞——一台设备几十万，返工清单是免费的。</div>
+        </div>
+        <div class="mi">
+          <div class="t">一提效率就先减人</div>
+          <div class="d">先减人、后改流程，是最常见的顺序错误。人一少，质量先垮，返工一多，效率反而更低。这个项目的顺序反了过来：先改流程让活变少，人再跟着调整。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">05</span><h2>半年里实际做的事</h2></div>
+
+      <table>
+        <thead><tr><th style="width:16%">模块</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>仓储</td><td>梳理仓库管理制度与作业流程，定 5S 标准与巡检评分，重划区域，建看板，完善物料标识</td></tr>
+          <tr><td>计划</td><td>定期产销协同会、按产能合理排产、账物相符、设安全库存、保物料齐套、把会议机制固化下来</td></tr>
+          <tr><td>质量</td><td>增加专业检具、明确包材标准、关键工位加计时器防错、目视标准书面化、检验作业标准化、质量例会</td></tr>
+          <tr><td>效率</td><td>工序合并与一人多机，减少搬运与找料，产线重排</td></tr>
+          <tr><td>人才</td><td>精益培训 30 余门课程，累计 700 余人次</td></tr>
+        </tbody>
+      </table>
+
+      <p>最后一项容易被忽略。半年时间 700 余人次——<b>这个厂 27 个人，等于每个人平均上了二十多门课。</b></p>
+
+      <p>培训不是走过场。改完的流程要有人守得住，我走了之后如果没人知道为什么这么做，三个月就打回原形。</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">06</span><h2>如果你也是这个规模</h2></div>
+
+      <p class="lead">下面几条，中了就该先看仓库，不是先看产线。</p>
+
+      <table>
+        <thead><tr><th style="width:38%">自查项</th><th>红线</th></tr></thead>
+        <tbody>
+          <tr><td>仓库账物相符率</td><td>低于 95%，或者根本没人统计过</td></tr>
+          <tr><td>安全库存</td><td>没有设，或者设了从不调整</td></tr>
+          <tr><td>齐套率</td><td>投料时缺料的比例超过 10%</td></tr>
+          <tr><td>返工工时</td><td>占总工时 10% 以上，但没人单独统计</td></tr>
+          <tr><td>换型／清场时间</td><td>没有测过，凭感觉说"大概半小时"</td></tr>
+          <tr><td>产能瓶颈</td><td>说不清卡在哪道工序，只能说"整体都紧"</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:18px"><b>中三条以上，先别买设备。买回来也是堆在等料。</b></p>
+
+      <p>这类项目还有一个共同的风险：改完的头半年最顺，一年后容易回潮。账物相符这一条尤其明显——它靠的是每天盘点，不是制度上墙。</p>
+
+      <p>所以我在项目收尾时一般会要求一件事：把 5S 巡检和账物核对排进周例会的固定议程，有记录、有人签字。不做这一步，顾问走后的第八个月，仓库又会慢慢回到原样。这不是管理决心的问题，是人性的问题。</p>
+    </section>
+
+  </div>
+
+  <div class="endnote">
+    <h2>关于这份案例</h2>
+    <p>客户名与具体地名已隐去，产品线与成果数字为真实数据。项目由 <strong>深圳明烜咨询 刘建华</strong> 主导，2020 年 7 月至 2021 年 1 月。</p>
+    <div class="contact">
+      <div>同类规模项目怎么做 / 周期 / 投入<b>cnherman@hotmail.com</b></div>
+      <div>案例来源<b>明烜咨询精益项目案例集</b></div>
+      <div>更多案例<b>12 家客户 / 16 个项目</b></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>精益诊断案例样本 · 牙科医疗器械</span>
+    <span>© 明烜咨询 · 刘建华</span>
+  </div>
+
+</div>
+</body>
+</html>

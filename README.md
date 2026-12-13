@@ -42,11 +42,12 @@
 
 完整输出示例：[`examples/example-diagnosis.md`](examples/example-diagnosis.md)（示例数据，非真实客户）。
 
-> **想先看真项目长什么样？**
-> [案例样本：生物制药一次性耗材 · 连续 5 期，年产值 4,500 万 → 1.1 亿](docs/samples/case-biopharma-5phases.md)
-> ［ [PDF 版（可直接发客户）](docs/samples/case-biopharma-5phases.pdf) ］
+> **想先看真项目长什么样？**（附可直接发客户的 PDF）
 >
-> 12 家客户 / 16 个项目的完整案例库见 [案例库](docs/cases.md)（公开 3 个样本）。
+> ① [生物制药一次性耗材 · 连续 5 期，年产值 4,500 万 → 1.1 亿](docs/samples/case-biopharma-5phases.md) ［[PDF](docs/samples/case-biopharma-5phases.pdf)］
+> ② [牙科医疗器械 · 27 人做 4 万，13 人做 8 万](docs/samples/case-dental-device.md) ［[PDF](docs/samples/case-dental-device.pdf)］
+>
+> 12 家客户 / 16 个项目的完整案例库见 [案例库](docs/cases.md)（公开 4 个样本）。
 
 ## 四步流水线
 
@@ -67,7 +68,7 @@
 |---|---|---|
 | 🟢 免费核心 | `SKILL.md` 方法主文件 + 4 份 `references/` 细节 + `assets/` 模板 + 扣子版提示词 | 本仓库直接下载，永久免费 |
 | 🟢 免费示例 | 1 份完整示例诊断（电机装配线） | 本仓库 `examples/` |
-| 🟢 免费案例样本 | 1 个真实项目案例（5 期连载，附可发客户的 PDF） | [案例样本](docs/samples/case-biopharma-5phases.md) |
+| 🟢 免费案例样本 | 2 个真实项目案例（附可发客户的 PDF），覆盖生物制药与精密耗材 | [案例样本](docs/samples/) |
 | 🔵 付费·行业包 | 按行业替换术语、判据、基线、示例：电子装配 / 注塑机加 / 医疗 / 新能源化工 | [行业包](industry-packs/) |
 | 🔵 付费·案例库 | 12 家客户 / 16 个项目完整版：判断过程、三张 A3 全文、三个月回看 | [案例库](docs/cases.md) |
 | 🔵 付费·服务 | 顾问陪跑、企业内训、诊断报告评审 | [服务说明](docs/services.md) |
