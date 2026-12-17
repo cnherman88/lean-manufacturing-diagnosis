@@ -7,8 +7,24 @@
 
 [![License: MIT（核心免费）](https://img.shields.io/badge/license-MIT%20核心免费-green.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blue.svg)](https://agentskills.io)
-[![版本](https://img.shields.io/badge/version-v0.2.0-orange.svg)](CHANGELOG.md)
+[![版本](https://img.shields.io/badge/version-v0.3.1-orange.svg)](CHANGELOG.md)
 [![中文](https://img.shields.io/badge/lang-中文-red.svg)](README.md)
+
+---
+
+## 🎬 60 秒看懂：一份能签字的诊断包长什么样
+
+方法说得再好，不如直接看交付物。下面这段 60 秒演示，把一份真实项目（脱敏）的诊断报告从封面翻到续约页——**这就是客户拿到的东西**。
+
+![60秒看懂可签字诊断包](docs/samples/showcase-60s.gif)
+
+> **门面样板**（真实项目脱敏，成果数字为真实数据）：
+> [📄 PDF · 可直接发客户](docs/samples/diagnosis-package-showcase.pdf) ｜
+> [🌐 HTML · 可在线看/改](docs/samples/diagnosis-package-showcase.html) ｜
+> [📝 空白填写模板 PDF](assets/report-template-blank.pdf) ｜
+> [🌐 空白模板 HTML](assets/report-template-blank.html)
+>
+> 含：封面 → 签字确认书（双方盖章）→ 一页纸摘要 → 任务书 → VSM → 七大浪费 → A3 ×2 → 跟进表 → 复盘续约。**每页都带证据、能签字、可复盘。**
 
 ---
 
@@ -103,12 +119,15 @@ lean-manufacturing-diagnosis/
 ├─ assets/                     # 空白模板，复制即用
 │  ├─ a3.md
 │  ├─ tracker.md
-│  └─ waste-list.md
+│  ├─ waste-list.md
+│  └─ report-template-blank.*  # 完整诊断报告空白模板（html / pdf）
 ├─ coze/                       # 扣子版：人设提示词 + 搭建步骤
 ├─ examples/                   # 示例输出
 ├─ industry-packs/             # 行业包（付费；电子装配 v1.0 已发布）
 ├─ docs/                       # 定价、服务、案例库、FAQ、发布说明
-│  └─ samples/                 # 案例样本（md / html / pdf，可直接发客户）
+│  └─ samples/                 # 案例样本 + 门面样板（md / html / pdf / gif）
+│     ├─ diagnosis-package-showcase.* # 门面样板：能签字的完整诊断包
+│     └─ showcase-60s.gif       # 60秒演示动图（README 顶部）
 └─ CHANGELOG.md
 ```
 
