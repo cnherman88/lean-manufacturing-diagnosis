@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精益诊断报告 · 门面样板 · 深圳明烜咨询</title>
+<style>
+  :root{
+    --ink:#1c2b41; --ink2:#2f4261; --gold:#b08d57; --gold-l:#d8c39a;
+    --paper:#fbfaf7; --card:#ffffff; --line:#d9dee7; --muted:#6b7484;
+    --bg:#eceef2; --red:#a3272b; --green:#2f7a4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;color:#262b33;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .serif{font-family:"Songti SC","Noto Serif SC","SimSun",serif;}
+  .page{width:210mm;min-height:297mm;margin:14px auto;background:var(--paper);box-shadow:0 6px 28px rgba(20,30,50,.16);position:relative;padding:20mm 18mm;overflow:hidden;}
+  .page-num{position:absolute;bottom:12mm;right:18mm;font-size:9pt;color:var(--muted);}
+  .brandline{position:absolute;top:12mm;left:18mm;right:18mm;display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--muted);letter-spacing:.5px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+  .brandline b{color:var(--ink);}
+  .tag{display:inline-block;font-size:8pt;letter-spacing:2px;color:var(--gold);border:1px solid var(--gold);padding:2px 10px;border-radius:2px;}
+
+  /* cover */
+  .cover{background:linear-gradient(155deg,#16233a 0%,#223754 55%,#1a2b45 100%);color:#fff;padding:0;display:flex;flex-direction:column;}
+  .cover .inner{margin:auto 0;padding:0 20mm;}
+  .cover .logo{font-size:13pt;letter-spacing:6px;color:var(--gold-l);font-weight:700;}
+  .cover .logo small{display:block;font-size:8pt;letter-spacing:3px;color:#9fb0c6;font-weight:400;margin-top:6px;}
+  .cover h1{font-size:38pt;line-height:1.3;margin:38px 0 10px;letter-spacing:4px;}
+  .cover .sub{font-size:15pt;color:#c8d4e4;letter-spacing:2px;font-weight:300;}
+  .cover .rule{width:70px;height:3px;background:var(--gold);margin:30px 0;}
+  .cover .meta{font-size:11pt;color:#d5deea;line-height:2.1;}
+  .cover .meta span{color:#8fa2bd;display:inline-block;width:96px;}
+  .cover .footer{margin-top:auto;padding:0 20mm 24mm;font-size:9pt;color:#7f93b0;display:flex;justify-content:space-between;}
+  .cover .stamp{border:1.5px solid var(--gold-l);color:var(--gold-l);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:8pt;line-height:1.5;transform:rotate(-8deg);letter-spacing:1px;}
+
+  h2.sec{font-size:17pt;color:var(--ink);border-left:5px solid var(--gold);padding-left:12px;margin:6px 0 4px;}
+  .kicker{font-size:9pt;letter-spacing:3px;color:var(--gold);margin-bottom:2px;}
+  .lead{color:var(--muted);font-size:10pt;margin:10px 0 18px;}
+  h3{font-size:12pt;color:var(--ink2);margin:18px 0 8px;}
+  p{font-size:10.5pt;margin:8px 0;}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:9.5pt;}
+  th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px;font-weight:600;}
+  td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top;}
+  tr:nth-child(even) td{background:#f4f5f8;}
+  .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);}
+  .up{color:var(--green);font-weight:700;} .down{color:var(--red);font-weight:700;}
+  .hi{background:#f6efdd !important;}
+
+  .cards{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+  .card{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:12px 14px;}
+  .card .v{font-size:20pt;font-weight:800;color:var(--ink);line-height:1.1;}
+  .card .k{font-size:9pt;color:var(--muted);margin-top:5px;}
+  .card .d{font-size:8pt;color:var(--gold);margin-top:3px;}
+
+  .callout{background:#f4f1e9;border-left:4px solid var(--gold);padding:12px 16px;margin:14px 0;font-size:10pt;}
+  .callout b{color:var(--ink);}
+  .redline{background:#fbecec;border-left:4px solid var(--red);padding:10px 14px;margin:12px 0;font-size:10pt;}
+
+  .a3grid td{border:1px solid var(--line);vertical-align:top;padding:8px 10px;font-size:9.5pt;}
+  .a3grid td.lbl{background:var(--ink2);color:#fff;font-weight:600;width:74px;text-align:center;}
+  .a3head{background:var(--ink);color:#fff;padding:10px 12px;font-size:11pt;font-weight:700;}
+
+  .sign{margin-top:26px;page-break-inside:avoid;}
+  .signrow{display:flex;gap:24px;margin-top:22px;}
+  .signbox{flex:1;border:1px solid var(--line);padding:14px 16px;background:var(--card);min-height:150px;}
+  .signbox h4{font-size:10pt;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px;}
+  .signline{border-bottom:1px solid #9aa3b2;height:34px;margin:16px 0 4px;}
+  .signcap{font-size:8.5pt;color:var(--muted);display:flex;justify-content:space-between;}
+  .seal{border:1.5px dashed #c3c9d4;border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;color:#aab2bf;font-size:8pt;float:right;transform:rotate(-10deg);}
+
+  .steps{display:flex;gap:0;margin:16px 0;}
+  .step{flex:1;text-align:center;padding:12px 6px;background:var(--card);border:1px solid var(--line);font-size:10pt;}
+  .step b{display:block;color:var(--gold);font-size:16pt;}
+  .step:not(:last-child){border-right:none;}
+
+  .toc li{font-size:10.5pt;padding:5px 0;border-bottom:1px dotted var(--line);list-style:none;display:flex;justify-content:space-between;}
+  .toc li span{color:var(--muted);}
+
+  .footer-band{background:var(--ink);color:#fff;margin:0 -18mm -20mm;padding:16mm 18mm;}
+  .footer-band h2{color:var(--gold-l);font-size:16pt;margin-bottom:8px;}
+  .footer-band p{color:#c8d4e4;font-size:10pt;}
+
+  @page { size: A4 portrait; margin: 0; }
+  @media print{
+    html,body{background:#fff;margin:0;padding:0;}
+    .page{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:297mm;border:none;page-break-after:always;break-after:page;overflow:hidden;}
+    .page:last-child{page-break-after:auto;break-after:auto;}
+    .page-break{page-break-before:always;}
+    .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<section class="page cover">
+  <div class="brandline" style="color:#8fa2bd;border-color:#3a4d68;">
+    <span><b style="color:#d8c39a;">深圳明烜咨询</b> &nbsp; MINGXUAN CONSULTING</span>
+    <span>LEAN · VALUE · FLOW</span>
+  </div>
+  <div class="inner">
+    <div class="logo">明烜咨询<small>SHENZHEN MINGXUAN MANAGEMENT CONSULTING</small></div>
+    <h1 class="serif">精益诊断报告</h1>
+    <div class="sub">VSM 测绘 → 七大浪费 → A3 改善 → 跟进闭环</div>
+    <div class="rule"></div>
+    <div class="meta">
+      <div><span>项目名称</span>某生物制药一次性耗材企业 · 连续五期精益改善</div>
+      <div><span>项目周期</span>2020.11 — 2022.10</div>
+      <div><span>主导顾问</span>刘建华 &nbsp;·&nbsp; 深圳明烜咨询</div>
+      <div><span>报告编号</span>MX-DIAG-2020-1101 &nbsp;（样板脱敏版）</div>
+      <div><span>密　　级</span>商业机密 · 仅限授权范围传阅</div>
+    </div>
+    <div style="margin-top:34px;">
+      <div style="float:right;text-align:center;">
+        <div class="stamp serif">客户<br>成果<br>实证</div>
+      </div>
+      <p style="font-size:10pt;color:#a9b9cf;max-width:430px;">本报告为真实项目脱敏样板：客户名与身份信息已隐去，成果数字为真实数据。用于展示诊断交付的口径、结构与证据标准。</p>
+    </div>
+  </div>
+  <div class="footer"><span>把一次车间走查，变成客户能签字、能复盘、能续费的诊断包</span><span>cnherman@hotmail.com</span></div>
+</section>
+
+<!-- ============ 签字确认书 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>诊断结论确认书</span></div>
+  <p class="kicker">SIGN-OFF SHEET</p>
+  <h2 class="sec">诊断结论确认书</h2>
+  <p class="lead">本确认书用于锁定诊断阶段的结论、边界与后续改善承诺。签字即表示双方对下列事实与口径达成一致，作为下一阶段改善的基线。</p>
+
+  <table>
+    <tr><td style="width:150px;background:#eef1f5;"><b>项目名称</b></td><td>某生物制药一次性耗材企业 · 连续五期精益改善（样板脱敏）</td></tr>
+    <tr><td style="background:#eef1f5;"><b>诊断结论摘要</b></td><td>交付不准的真因不是产能，而是<b>排产与齐套</b>：在制堆至 1,800 套而成品仓发不出货，最长物流 241 米。一期聚焦把"看不见的在制"打下来。</td></tr>
+    <tr><td style="background:#eef1f5;"><b>关键基线</b></td><td>生产周期 9.4 天 · UPPH 2.30 · 准时交付率 63% · 在制 1,800 套 · 最长物流 241 米</td></tr>
+    <tr><td style="background:#eef1f5;"><b>改善红线</b></td><td>洁净区不停线施工 / 不为改善牺牲合规 / 不靠裁人交差 / 单次停机 ≤ 约定窗口</td></tr>
+    <tr><td style="background:#eef1f5;"><b>一期承诺指标</b></td><td>在制 −90%、生产周期 −55%、准时交付率 ≥ 95%、物流路线 −69%（以复盘会实测为准）</td></tr>
+  </table>
+
+  <div class="callout"><b>证据口径声明：</b>本页所有结论均来自现场走查与可追溯记录（排产表、仓储清点、秒表测量、物流步测）。估算值标注"≈"，无数据项标注"待补"，不以行业平均值替代本厂数据。</div>
+
+  <div class="sign">
+    <div class="signrow">
+      <div class="signbox">
+        <h4>咨询方（乙方）</h4>
+        <div class="seal">盖章处</div>
+        <div style="font-size:9.5pt;">单位：深圳明烜咨询</div>
+        <div class="signline"></div>
+        <div class="signcap"><span>主导顾问签字</span><span>日期：____年__月__日</span></div>
+        <div class="signline"></div>
+        <div class="signcap"><span>项目负责人签字</span><span>日期：____年__月__日</span></div>
+      </div>
+      <div class="signbox">
+        <h4>客户方（甲方）</h4>
+        <div class="seal">盖章处</div>
+        <div style="font-size:9.5pt;">单位：________________________</div>
+        <div class="signline"></div>
+        <div class="signcap"><span>授权代表签字</span><span>日期：____年__月__日</span></div>
+        <div class="signline"></div>
+        <div class="signcap"><span>职务</span><span>项目对接人签字</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">02 / 10</div>
+</section>
+
+<!-- ============ 一页纸摘要 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>诊断摘要（给老板的一页纸）</span></div>
+  <p class="kicker">ONE-PAGE SUMMARY</p>
+  <h2 class="sec">诊断摘要 · 一页看懂</h2>
+  <p class="lead">如果只看一页，看这一页。老板关心的三件事：问题在哪、能省多少、谁来做。</p>
+
+  <div class="cards">
+    <div class="card"><div class="v">9.4 → 4.2</div><div class="k">生产周期（天）</div><div class="d">一期 −55%</div></div>
+    <div class="card"><div class="v">4,500万 → 1.1亿</div><div class="k">年产能（元）</div><div class="d">二期 +122%</div></div>
+    <div class="card"><div class="v">63% → 95.8%</div><div class="k">准时交付率</div><div class="d">+32.8 个百分点</div></div>
+    <div class="card"><div class="v">113.4万</div><div class="k">薄膜单项年节省（元）</div><div class="d">直接材料</div></div>
+  </div>
+
+  <h3>一、真问题不是客户说的那个</h3>
+  <table>
+    <tr><th>客户当时说的</th><th>现场看到的</th><th>真实定性</th></tr>
+    <tr><td>"交期总是不准，客户在催"</td><td>在制堆到 1,800 套，成品仓却发不出货</td><td class="hi">排产与齐套问题</td></tr>
+    <tr><td>"产能不够，要不要加设备"</td><td>设备稼动率并不满，卡在换型、清场、检验排队</td><td class="hi">等待与非增值</td></tr>
+    <tr><td>"洁净区面积不够用"</td><td>最长物流 241 米，空间被路线吃掉</td><td class="hi">布局与物流</td></tr>
+  </table>
+
+  <h3>二、三个判断，决定这一单值不值</h3>
+  <p>① <b>在制不是"安全库存"，是用库存掩盖排产不准。</b>压到 150 套，逼排产必须准——这步不做，后面全是假的。<br>
+  ② <b>产能翻倍靠人时价值，不靠加班。</b>先看多少人时花在"等检验、等物料、等指令"。<br>
+  ③ <b>每期只解决一个主瓶颈，且必须能算钱。</b>一次报二十个问题，客户一个都不会做。</p>
+
+  <h3>三、五期一条曲线（真实成果）</h3>
+  <table>
+    <tr><th>指标</th><th>起点 2020.11</th><th>终点 2022.10</th><th>变化</th></tr>
+    <tr><td>生产周期</td><td>9.4 天</td><td>4.2 天（部分线 48 小时）</td><td class="up">−55%</td></tr>
+    <tr><td>年产值</td><td>—</td><td>目标 2 亿，实际 <b>2.28 亿</b></td><td class="up">超额</td></tr>
+    <tr><td>准时交付率</td><td>63%</td><td>95.8%</td><td class="up">+32.8pt</td></tr>
+    <tr><td>一次通过率</td><td>70–75%</td><td>94–98%</td><td class="up">大幅提升</td></tr>
+    <tr><td>薄膜年节省</td><td>—</td><td>19,174 米 ≈ <b>113.4 万元</b></td><td class="up">直接材料</td></tr>
+  </table>
+  <div class="callout">一个客户连续做 <b>5 期</b>，不是靠关系，是靠<b>每期都兑现</b>。客户续约的本质，是信任你的节奏。</div>
+  <div class="page-num">03 / 10</div>
+</section>
+
+<!-- ============ 任务书 + 进门 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>00 任务书 · 进门十分钟</span></div>
+  <p class="kicker">STEP 0 · CHARTER</p>
+  <h2 class="sec">任务书与进门十分钟</h2>
+  <p class="lead">诊断不从会议室开始，从踏进厂门那一刻开始。四站走完再坐下，顺序别反。</p>
+
+  <h3>进门四站（十分钟锁死红线）</h3>
+  <table>
+    <tr><th>停在哪</th><th>看什么</th><th>说明什么</th><th>记什么</th></tr>
+    <tr><td>A 门卫 / 前台</td><td>访客登记、门口 5S、第一句话的态度</td><td>管理能不能穿到最外围</td><td>1 张照片 + 1 句话</td></tr>
+    <tr><td>B 决策人（单独 15 分钟）</td><td>他最怕什么、想解决什么、什么不能动</td><td>红线是后面所有提案的闸门</td><td>痛点原话 + 红线 ≤3 条</td></tr>
+    <tr><td>C 原料仓 / 成品仓</td><td>库存水位、呆滞标识、成品是否按订单分开</td><td>库存是流程的血压计</td><td>库存天数 + 呆滞占比</td></tr>
+    <tr><td>D 不良品区 / 返工区</td><td>是否隔离、有无日期、返工有没有人在干</td><td>品质的影子，隐藏产能</td><td>返工在制数 + 最老一件日期</td></tr>
+  </table>
+  <div class="redline"><b>本案红线：</b>洁净区不能停线施工 · 不能为改善牺牲合规 · 不能靠裁人交差。所有提案必须先过这道闸。</div>
+
+  <h3>00 任务书</h3>
+  <table>
+    <tr><td style="width:130px;background:#eef1f5;"><b>产品族</b></td><td>一次性使用耗材与配套设备（洁净区生产）</td></tr>
+    <tr><td style="background:#eef1f5;"><b>客户原话</b></td><td>"交期总是不准，客户在催；仓库又堆满，到底哪里堵了？"</td></tr>
+    <tr><td style="background:#eef1f5;"><b>现有数据</b></td><td>在制 1,800 套、生产周期 9.4 天、UPPH 2.30、OTD 63%、最长物流 241 米</td></tr>
+    <tr><td style="background:#eef1f5;"><b>走查范围</b></td><td>从原料入库到成品出货，含洁净区物流与检验</td></tr>
+    <tr><td style="background:#eef1f5;"><b>交付对象</b></td><td>总经理（一页纸）+ 生产/质量经理（全量）</td></tr>
+    <tr><td style="background:#eef1f5;"><b>红线</b></td><td>不停线施工 / 不牺牲合规 / 不靠裁人</td></tr>
+  </table>
+
+  <div class="steps">
+    <div class="step"><b>测</b>VSM 现场测绘</div>
+    <div class="step"><b>识</b>七大浪费</div>
+    <div class="step"><b>改</b>A3 提案</div>
+    <div class="step"><b>跟</b>跟进闭环</div>
+  </div>
+  <div class="page-num">04 / 10</div>
+</section>
+
+<!-- ============ VSM ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>01 现场测绘 · VSM</span></div>
+  <p class="kicker">STEP 1 · VALUE STREAM MAPPING</p>
+  <h2 class="sec">测：价值流现场测绘</h2>
+  <p class="lead">从出货口倒着走回原料库。倒着走，堆在哪里一眼就看见；正着走，只会看到流程"应该"的样子。</p>
+
+  <h3>一期关键指标基线</h3>
+  <table>
+    <tr><th>指标</th><th>改善前</th><th>改善后</th><th>变化</th><th>证据来源</th></tr>
+    <tr><td>UPPH（件/人时）</td><td class="num">2.30</td><td class="num">2.96</td><td class="up">+29%</td><td>产出日报 ÷ 出勤人时</td></tr>
+    <tr class="hi"><td>在制品</td><td class="num">1,800 套</td><td class="num">150 套</td><td class="up">−90%</td><td>现场清点 + 排产表</td></tr>
+    <tr class="hi"><td>生产周期</td><td class="num">9.4 天</td><td class="num">4.2 天</td><td class="up">−55%</td><td>批次流转卡抽样</td></tr>
+    <tr><td>准时交付率 OTD</td><td class="num">63%</td><td class="num">95.8%</td><td class="up">+32.8pt</td><td>出货记录</td></tr>
+    <tr><td>最长物流路线</td><td class="num">241 米</td><td class="num">74 米</td><td class="up">−69%</td><td>步测 + -layout 复核</td></tr>
+  </table>
+
+  <h3>三根主梁</h3>
+  <p>· <b>交付周期 LT</b> = Σ(在制品 × 节拍)，按批次流转实测换算为天。<br>
+  · <b>增值比 VA%</b> = Σ增值时间 ÷ LT —— 客户只为一小部分时间付钱。<br>
+  · <b>客户节拍 Takt</b> = 可用时间 ÷ 客户需求，与瓶颈 CT 一比，差多少就是产能缺口或过剩。</p>
+
+  <div class="callout"><b>关键判断：</b>在制 1,800 套而发不出货，是典型的<b>排产与齐套</b>问题，不是产能问题。这一条判断错了，后面所有投入都会打偏——比如去买根本用不上的设备。</div>
+  <p style="font-size:9pt;color:var(--muted);">出口检查：每道工序 ≥6/9 项数据框有数；时间线用三色标出增值、必要非增值、纯浪费。缺的标"待补"，不写"大概"。</p>
+  <div class="page-num">05 / 10</div>
+</section>
+
+<!-- ============ 浪费清单 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>02 浪费识别 · TIMWOODS</span></div>
+  <p class="kicker">STEP 2 · SEVEN WASTES</p>
+  <h2 class="sec">识：七大浪费（TIMWOOD+S）</h2>
+  <p class="lead">逐类过筛，只留有证据的。每条浪费 = 位置 + 现象 + 量化 + 来源，四个字段缺一个，那只是印象。</p>
+
+  <table>
+    <tr><th>类型</th><th>位置</th><th>现象</th><th>量化</th><th>证据来源</th></tr>
+    <tr class="hi"><td>库存</td><td>工序间 / 成品仓</td><td>在制堆到 1,800 套，成品按客户分区但齐套率低</td><td>1,800 套 ≈ 占用资金按单价核</td><td>现场清点 + 财务</td></tr>
+    <tr><td>等待</td><td>检验 / 清场</td><td>来料"全检等结果"压在生产前面</td><td>检验周期 5.5 天</td><td>检验记录</td></tr>
+    <tr><td>搬运</td><td>洁净区内部</td><td>物料来回搬，最长路线 241 米</td><td>241 米 → 74 米</td><td>步测</td></tr>
+    <tr><td>过度加工</td><td>来料检验</td><td>无分级、全部全检</td><td>3.7% 来料不良未分类处置</td><td>规格书 vs 作业指导书</td></tr>
+    <tr><td>不良</td><td>制程 / 客诉</td><td>异物与外包装破损反复出现</td><td>一次通过率 70–75%</td><td>品质日报 + 客诉记录</td></tr>
+    <tr><td>多余动作</td><td>洁净区作业</td><td>取件、转身、找工具等无效动作</td><td>秒表抽样中位值</td><td>秒表 5 次取中位</td></tr>
+    <tr><td>人才浪费</td><td>多工序</td><td>高技能工做低技能活，多能工未建立</td><td>观察项</td><td>访谈</td></tr>
+  </table>
+
+  <h3>排序原则</h3>
+  <p>按 <b>月影响 × 可动性</b> 排序。量不出来的先放"观察项"，不进提案。<b>一次三个</b>——提案最多 3 个，至少一个两周内能做完。一次报二十个问题，客户一个都不会做。</p>
+
+  <div class="callout"><b>本案切口：</b>一期只打"在制 + 排产齐套"这一个主瓶颈；检验分级放到二期；异物与客诉放到三期质量收口。<b>上一期暴露的下一个瓶颈，就是下一期的题目。</b></div>
+  <div class="page-num">06 / 10</div>
+</section>
+
+<!-- ============ A3-01 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>03 改善提案 · A3-01</span></div>
+  <p class="kicker">STEP 3 · KAIZEN A3</p>
+  <table class="a3grid">
+    <tr><td colspan="4" class="a3head">A3-01 &nbsp; 按产品族重排洁净区布局 + 节拍排产（一期主提案）</td></tr>
+    <tr><td class="lbl">1 背景</td><td colspan="3">洁净区在制堆积、成品发不出货，客户催交期；最长物流 241 米，空间被路线吃掉。</td></tr>
+    <tr><td class="lbl">2 现状</td><td colspan="3">基线：生产周期 9.4 天 · 在制 1,800 套 · OTD 63% · 物流 241 米。证据：现场清点、流转卡抽样、步测。</td></tr>
+    <tr><td class="lbl">3 目标</td><td colspan="3">在制 −90%（→150 套）· 生产周期 −55%（→4.2 天）· OTD ≥ 95% · 物流 −69%（→74 米）。完成日期：2021-03。</td></tr>
+    <tr><td class="lbl">4 原因</td><td colspan="3">为什么堆积 → 按预测推动而非节拍拉动 → 齐套未作为投产前置 → 布局按工艺而非产品族 → 物流路线过长。</td></tr>
+    <tr><td class="lbl">5 对策</td><td colspan="3">① 按产品族重排洁净区布局；② 建立以节拍为基准的排产；③ 把"齐套"设为投产前置条件。</td></tr>
+    <tr><td class="lbl">6 计划</td><td colspan="3">
+      <table style="margin:0;font-size:9pt;"><tr><th>动作</th><th>负责人</th><th>开始</th><th>完成</th></tr>
+      <tr><td>产品族布局重排</td><td>生产经理</td><td>2020-11</td><td>2021-01</td></tr>
+      <tr><td>节拍排产机制</td><td>计划主管</td><td>2020-12</td><td>2021-02</td></tr>
+      <tr><td>齐套投产规则</td><td>仓储主管</td><td>2020-12</td><td>2021-01</td></tr></table>
+    </td></tr>
+    <tr><td class="lbl">7 验证</td><td colspan="3">指标：在制套数、生产周期、OTD、物流路线长度。测量方法：周报 + 现场复核。验证时间：2021-03。</td></tr>
+    <tr><td class="lbl">8 标准化</td><td colspan="3">固化为《产品族布局标准》《节拍排产作业规程》《齐套投产检查表》，纳入新人培训与月度审核。</td></tr>
+  </table>
+  <div class="callout"><b>收益口径：</b>财务口径——在制释放资金按财务物料单价核算；现场口径——生产周期 9.4→4.2 天、物流 241→74 米。两者分开写，不混着吹。</div>
+  <div class="page-num">07 / 10</div>
+</section>
+
+<!-- ============ A3-02/03 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>03 改善提案 · A3-02 / 03</span></div>
+  <p class="kicker">STEP 3 · KAIZEN A3（续）</p>
+
+  <table class="a3grid">
+    <tr><td colspan="4" class="a3head">A3-02 &nbsp; 来料检验分级 + 供应商免检资格（二期）</td></tr>
+    <tr><td class="lbl">2 现状</td><td colspan="3">来料全检等结果，检验周期 5.5 天，来料不良 3.7%，检验压在生产前面。</td></tr>
+    <tr><td class="lbl">3 目标</td><td colspan="3">检验周期 5.5 → 0.8 天（−85.5%）；来料不良 3.7% → 1.4%（−62%）。</td></tr>
+    <tr><td class="lbl">5 对策</td><td colspan="3">① 按物料风险分级抽检；② 建立供应商免检资格与评分；③ 检验结果前置到供应商端。</td></tr>
+    <tr><td class="lbl">7 验证</td><td colspan="3">指标：检验周期、来料不良率；VPPH 1,800 → 2,600（+44%），年产能 4,500 万 → 1.1 亿。</td></tr>
+  </table>
+
+  <table class="a3grid" style="margin-top:18px;">
+    <tr><td colspan="4" class="a3head">A3-03 &nbsp; 薄膜排布优化 + 工程审计纳入改善（三期）</td></tr>
+    <tr><td class="lbl">2 现状</td><td colspan="3">薄膜排布未优化，年耗用高；审计缺陷未纳入改善范畴（客户为药厂，合规不过关就出不了货）。</td></tr>
+    <tr><td class="lbl">3 目标</td><td colspan="3">薄膜年节省；审计缺陷双厂区下降；生产周期 132h → 48h；订单周期 75 → 45 天。</td></tr>
+    <tr><td class="lbl">5 对策</td><td colspan="3">① 优化薄膜排布；② 审计缺陷项纳入改善看板；③ 图纸与出图流程精简（1,120→144 张）。</td></tr>
+    <tr><td class="lbl">7 验证</td><td colspan="3">薄膜节省 19,174 米 ≈ <b>113.4 万元/年</b>；减 9 人而 VPPH 仍 +24%（1,784→2,210）。</td></tr>
+  </table>
+
+  <div class="callout"><b>最有说服力的一组数：</b>三期"减 9 人而 VPPH 还涨 24%"。它证明减人不是"砍成本"，是把人从无效动作里挪出来——这正是精益与裁员的本质区别。</div>
+  <div class="page-num">08 / 10</div>
+</section>
+
+<!-- ============ 跟进 ============ -->
+<section class="page page-break">
+  <div class="brandline"><span><b>深圳明烜咨询</b></span><span>04 跟进表 · 双口径收益</span></div>
+  <p class="kicker">STEP 4 · TRACKER</p>
+  <h2 class="sec">跟：一表到底，闭环复盘</h2>
+  <p class="lead">状态机：待启动 → 进行中 → 待验证 → 已验证 → 标准化 → 关闭。超期 3 天升级，写清升级给谁。每个动作有名字和日期。</p>
+
+  <table>
+    <tr><th>编号</th><th>提案</th><th>类型</th><th>负责人</th><th>状态</th><th>指标</th><th>基线</th><th>目标</th><th>实际</th></tr>
+    <tr><td>A3-01</td><td>布局重排+节拍排产</td><td>流程</td><td>生产经理</td><td>已验证</td><td>在制套数</td><td>1,800</td><td>150</td><td class="up">150</td></tr>
+    <tr><td>A3-01b</td><td>齐套投产规则</td><td>快赢</td><td>仓储主管</td><td>标准化</td><td>OTD</td><td>63%</td><td>95%</td><td class="up">95.8%</td></tr>
+    <tr><td>A3-02</td><td>来料检验分级</td><td>质量</td><td>质量经理</td><td>已验证</td><td>检验周期</td><td>5.5天</td><td>≤1天</td><td class="up">0.8天</td></tr>
+    <tr><td>A3-03</td><td>薄膜排布优化</td><td>成本</td><td>工程主管</td><td>关闭</td><td>年节省</td><td>—</td><td>—</td><td class="up">113.4万</td></tr>
+    <tr><td>A3-04</td><td>异物与客诉收口</td><td>质量</td><td>质量经理</td><td>进行中</td><td>一次通过率</td><td>70-75%</td><td>≥95%</td><td>94-98%</td></tr>
+  </table>
+
+  <h3>双口径收益（别混着吹）</h3>
+  <div class="cards">
+    <div class="card"><div class="v">113.4万</div><div class="k">财务口径 · 薄膜年节省</div><div class="d">能入账</div></div>
+    <div class="card"><div class="v">2.28亿</div><div class="k">财务口径 · 年产值</div><div class="d">目标 2 亿</div></div>
+    <div class="card"><div class="v">9.4→4.2天</div><div class="k">现场口径 · 生产周期</div><div class="d">用来讲故事</div></div>
+    <div class="card"><div class="v">241→74米</div><div class="k">现场口径 · 物流路线</div><div class="d">空间被释放</div></div>
+  </div>
+  <p style="font-size:9pt;color:var(--muted);">同一笔收益只记一次。财务口径（能入账）与现场口径（能讲故事）分开写；避免损失单列，不计入收益合计。</p>
+
+  <h3>三个月后回看</h3>
+  <p>提案关闭率 · 改善指标是否守住 · 新瓶颈是否出现。改善不是清单，是节奏。</p>
+  <div class="page-num">09 / 10</div>
+</section>
+
+<!-- ============ 封底 ============ -->
+<section class="page page-break" style="padding:0;">
+  <div class="footer-band">
+    <p class="kicker" style="color:var(--gold-l);">ABOUT MINGXUAN</p>
+    <h2 class="serif">明烜咨询 · 把方法留在客户的组织里</h2>
+    <p>深圳明烜咨询由<b style="color:#fff;">刘建华</b>主导，长期驻厂，专注电子与设备装配、注塑与机加、医疗、新能源化工的交期、库存与效率改善。</p>
+    <p style="margin-top:8px;">方法不发明新概念，只用成熟工具——价值流图（Rother &amp; Shook《Learning to See》）、TIMWOODS、A3（丰田）。我们做的，是把"方法"变成"能执行、能签字、能复盘"的流程。</p>
+    <p style="margin-top:18px;">同类项目怎么做 / 周期 / 投入 &nbsp;→&nbsp; <b style="color:var(--gold-l);">cnherman@hotmail.com</b></p>
+    <p style="margin-top:24px;font-size:8.5pt;color:#7f93b0;">本报告为脱敏样板，成果数字为真实项目数据，客户名与身份信息已隐去。核心方法 MIT 许可；行业包、案例库、企业版为独立产品。</p>
+
+    <div class="sign" style="color:#fff;">
+      <div style="font-size:10pt;color:var(--gold-l);margin-bottom:6px;">续约确认（下一期意向）</div>
+      <div class="signrow" style="margin-top:8px;">
+        <div style="flex:1;border-top:1px solid #6b7f9e;padding-top:8px;font-size:9pt;">乙方代表签字 ／ 日期：____________</div>
+        <div style="flex:1;border-top:1px solid #6b7f9e;padding-top:8px;font-size:9pt;">甲方代表签字 ／ 日期：____________</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num" style="color:#5b6d88;">10 / 10</div>
+</section>
+
+</body>
+</html>
